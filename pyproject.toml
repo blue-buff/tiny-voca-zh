@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tiny-voca-zh"
+version = "0.1.0"
+description = "A 4.5M-parameter Chinese text-to-speech model trained from scratch"
+readme = "README.md"
+authors = [{ name = "tiny-voca 中文版 contributors" }]
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.4,<3",
+  "numpy>=1.24,<3",
+  "soundfile>=0.12,<1",
+  "cn2an>=0.5.24,<1",
+  "jieba>=0.42.1,<1",
+  "pypinyin>=0.55.0,<1",
+]
+
+[project.scripts]
+tiny-voca-zh = "tiny_voca.infer:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

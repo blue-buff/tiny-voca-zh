@@ -1,0 +1,162 @@
+[
+  {
+    "path": ".gitattributes",
+    "sha256": "07c1aad21272e55f607ff6e42a9abd301b251a9a9b7bd0f27d365617a6f8ad6c",
+    "size": 83
+  },
+  {
+    "path": ".gitignore",
+    "sha256": "40caf1bb2cb166b7c487f7ab70149247a8d52fcb7952edc0dcdb41c830843790",
+    "size": 55
+  },
+  {
+    "path": "LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "size": 11358
+  },
+  {
+    "path": "NOTICE.md",
+    "sha256": "a8e403b17a5591b61ebcc382440b6853828dd76642eb6ea404511fcdf785e68b",
+    "size": 441
+  },
+  {
+    "path": "README.md",
+    "sha256": "10265717565d9cf957b4b82e56b04906050485a6207b4313e278734eef54e277",
+    "size": 5726
+  },
+  {
+    "path": "config.json",
+    "sha256": "2c758bb52c4187f5a8d942111dc843ef9db764cf75611fc9c1f28598f0f88970",
+    "size": 701
+  },
+  {
+    "path": "docs/PUBLISHING.md",
+    "sha256": "e15b5b2f216b69ca3c68f75424d4bc94b3dd6925aae8c4d5d092c517f2bdd687",
+    "size": 1583
+  },
+  {
+    "path": "eval/cer_result.json",
+    "sha256": "072d3cd43c40abc4ec2ee6e0b8818b3f67729811791d2a84152d1610be2d7545",
+    "size": 4276
+  },
+  {
+    "path": "pyproject.toml",
+    "sha256": "175a2c3ef3c8859aa1b35d27cde4812a6caf6cf3f9076fcf4d9462f3c98b4af3",
+    "size": 616
+  },
+  {
+    "path": "requirements.txt",
+    "sha256": "46fc27f614de07344525c39ac1c1768523bd94b404021009d717c8e9f6eacfb9",
+    "size": 102
+  },
+  {
+    "path": "samples/sample_F.wav",
+    "sha256": "8efaa3426aa32e9ef67ff8897f89b87de42cc29415db75d7115814706eacc0b5",
+    "size": 436304
+  },
+  {
+    "path": "samples/sample_M.wav",
+    "sha256": "a6e83d626c2a25749e303bfef962bb8e693b22a0bee2bdef093557ff89832f4d",
+    "size": 429136
+  },
+  {
+    "path": "src/tiny_voca/__init__.py",
+    "sha256": "c6156cb547edf52116bf0facc39b91d4f529f5c0f0fc34446c93bbeb69bf93e9",
+    "size": 316
+  },
+  {
+    "path": "src/tiny_voca/align.py",
+    "sha256": "288ba8c4b1987f8280694f54a04e8547264e0b4ea9500bb17a82b0a1e90cf88d",
+    "size": 14683
+  },
+  {
+    "path": "src/tiny_voca/annotate.py",
+    "sha256": "29bba23c3ecda8c6d3eb1d64fa38656175dcea062dbaeec171e248923ea997f7",
+    "size": 19948
+  },
+  {
+    "path": "src/tiny_voca/config.py",
+    "sha256": "44d2548a76ec9c12e79c5314c850ac309c4cfc0f6d807914b37ae9824e143f4f",
+    "size": 4367
+  },
+  {
+    "path": "src/tiny_voca/data.py",
+    "sha256": "487f6608b91500d476e646dbf4edb0d6ada25388804aa879c651405c838b0092",
+    "size": 9489
+  },
+  {
+    "path": "src/tiny_voca/evaluate.py",
+    "sha256": "e4f99b3a181ed69eeeffdfd61d87ffb1a742f64922fd69adedde2bc95bd482de",
+    "size": 12515
+  },
+  {
+    "path": "src/tiny_voca/export.py",
+    "sha256": "4851dfdab8c12e060ba6ccf06d74e337723d113dfddcc131a14d7714c8e656b4",
+    "size": 13620
+  },
+  {
+    "path": "src/tiny_voca/infer.py",
+    "sha256": "e85d90e081b1562b7e4885f0bbc03b0d65eaadf74f42f07ba0f62c0925bce6a5",
+    "size": 10274
+  },
+  {
+    "path": "src/tiny_voca/inspect.py",
+    "sha256": "9c5858365668a9e80db8f24394fd4af3dcd4654876fee4131257358bd5c9088c",
+    "size": 1870
+  },
+  {
+    "path": "src/tiny_voca/journal.py",
+    "sha256": "ece994342bc454a0c1f127114633d4cf9e2724643ca7c6249fc429f7433f2ee1",
+    "size": 2353
+  },
+  {
+    "path": "src/tiny_voca/losses.py",
+    "sha256": "d7be35c3015b8bc39740ca6c87d35f56d4371a2e8164ec714542165cab8fde35",
+    "size": 6382
+  },
+  {
+    "path": "src/tiny_voca/model.py",
+    "sha256": "3626f2b506f37925496601a7f0f9a13f395a780c45a76d2db1c5870c00811582",
+    "size": 21304
+  },
+  {
+    "path": "src/tiny_voca/prepare.py",
+    "sha256": "d91a29d0d3290908474b9f95be3f020adcff8fac73309e13b3fc815d088dc72a",
+    "size": 10064
+  },
+  {
+    "path": "src/tiny_voca/refine.py",
+    "sha256": "2b554447eb116bd677e0df79db4f63815ba8b9d36d0b667fe5369d2e32ba1921",
+    "size": 7829
+  },
+  {
+    "path": "src/tiny_voca/text.py",
+    "sha256": "6c8a69ca695313c2f03338a116ec3024de58db0ec025a4a12fe930c8f3af311f",
+    "size": 13430
+  },
+  {
+    "path": "src/tiny_voca/train.py",
+    "sha256": "55807909e2f90c575a7d1a46de194fe2397f5bc4bbe44e27fc5611eced64f5a9",
+    "size": 29665
+  },
+  {
+    "path": "src/tiny_voca/zh_annotate.py",
+    "sha256": "0489c80add46f89f9e7af666c72d60701cc5eb6bc88d6d4fb4544355fd386bec",
+    "size": 17728
+  },
+  {
+    "path": "src/tiny_voca/zh_text.py",
+    "sha256": "c383491c35a86eb3c9728c39242c4ef3c66087daec0b61fd1e598130eb37133c",
+    "size": 8665
+  },
+  {
+    "path": "tiny-voca-zh.pt",
+    "sha256": "862293aaf5e97fdc8ed01d9d774603dc21e03d3642f188f651e20a92fbeef722",
+    "size": 18242053
+  },
+  {
+    "path": "zh_config.json",
+    "sha256": "674f200d67fa59c096fa67daaa127641b24bb403f11af458fe3379e5715be944",
+    "size": 64
+  }
+]
