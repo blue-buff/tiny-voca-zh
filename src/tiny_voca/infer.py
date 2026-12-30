@@ -5,17 +5,19 @@ import re
 import torch
 from .config import CHECKPOINT_FORMAT, Config
 from .model import TinyVoca, UtteranceTooLong
-from .text import FRONTEND_VARIABLE, FRONTENDS, NothingToPronounce, frontend_fingerprint, phonemize, set_frontend
+from .text import FRONTEND_VARIABLE, FRONTENDS, NothingToPronounce, UncoveredText, frontend_fingerprint, phonemize, set_frontend
 
 # The loudest sample of the audio that ``speak_text`` and the command return.
 PEAK = 0.99
-# Said when no sentence of a text could be read. The browser demo says the same.
-ENGLISH_ONLY = "tiny-voca only reads English for now"
+# Said when no sentence of a text could be read.
+CHINESE_ONLY = "qora-voca-zh 只朗读中文。这段文本没有可朗读的中文内容，未生成音频文件。"
+ENGLISH_ONLY = CHINESE_ONLY  # kept under the upstream name for callers
+UNCOVERED = "qora-voca-zh 无法朗读部分文本（未覆盖）：{spans}。未生成音频文件。"
 _SPACE = re.compile("[\\s" + chr(0xFEFF) + "]+")    # JavaScript's \s, which the demo uses, takes U+FEFF too
-_SENTENCE_END = re.compile(r"""(?:(?<=[.!?…])|(?<=[.!?…]["')\]]))\s+(?=["'(\[]?[A-Z0-9])""")
+_SENTENCE_END = re.compile(r"(?<=[。！？…])")
 _NOT_AN_END = re.compile(r"(?:\b(?:mr|mrs|ms|dr|prof|sr|jr|st|vs|etc|no|inc|ltd|co|e\.g|i\.e|a\.m|p\.m)|\b[A-Z])\.$",
                          re.IGNORECASE | re.ASCII)
-_CLAUSE_END = re.compile(r"(?<=[,;:—])\s+")
+_CLAUSE_END = re.compile(r"(?<=[，；：、—])")
 _TEXT_END = re.compile("[\\s" + chr(0xFEFF) + "]+$")
 _CLOSING = "\"'”’)]»"                               # these may stand after the last mark: She said "go!"
 
@@ -72,25 +74,20 @@ def finished(text):
     body = _TEXT_END.sub("", text)
     if not body:
         return text
-    last = _SPACE.split(body)[-1]
-    if any(char.isalnum() for char in last):
-        marked = last.rstrip(_CLOSING)[-1:] in tuple(".!?…,;:")
-    else:
-        marked = any(char in ".!?…" for char in last) or last in (",", ";", ":")
-    return text if marked else body + "."
+    marked = body.rstrip(_CLOSING)[-1:] in tuple("。！？…，；：、.!?…,;:")
+    return text if marked else body + "。"
 
 
 def shorter(text):
     """``text`` in smaller pieces: cut after commas and the like if it has
     any, else in two between words. ``[]`` for a single word."""
-    pieces = _CLAUSE_END.split(text)
+    pieces = [p for p in _CLAUSE_END.split(text) if p]
     if len(pieces) > 1:
         return pieces
-    words = text.split(" ")
-    if len(words) < 2:
+    if len(text) < 2:
         return []
-    half = (len(words) + 1) // 2
-    return [" ".join(words[:half]), " ".join(words[half:])]
+    half = (len(text) + 1) // 2
+    return [text[:half], text[half:]]
 
 
 def limit_peak(wave, peak=PEAK):
@@ -132,9 +129,12 @@ def speak_text(model, text, voice, speed=1.0, pitch_shift=0.0, seed=0, pitch_ran
     ends without a mark gets a full stop (``finished``). A sentence
     too long for one call of the model (``max_tokens`` phonemes or
     ``max_frames`` frames) is cut after commas, then between words. A sentence
-    with nothing to pronounce (another script, a face, signs only) is skipped;
-    when no sentence could be read, ``NothingToPronounce`` says so. The audio
-    is scaled down as a whole when it peaks above ``peak``, so that it can be
+    with nothing to pronounce (punctuation or signs only) is skipped;
+    a sentence with uncovered content (Cyrillic, Greek, Arabic, Hebrew, Thai,
+    Devanagari, private-use, ...) is refused with ``UncoveredText`` instead of
+    being skipped; when no sentence could be read, ``NothingToPronounce`` says
+    so. The audio is
+    scaled down as a whole when it peaks above ``peak``, so that it can be
     saved as 16-bit samples without clipping; ``peak=None`` returns the
     model's output as it is."""
     limit = model.config.max_tokens - 12
@@ -174,7 +174,7 @@ def main():
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--text", help="Text of any length; it is read sentence by sentence")
     source.add_argument("--text-file", type=Path, help="Read the text from a file (UTF-8)")
-    parser.add_argument("--voice", default="F", help="Speaker name from the checkpoint config (validated against config.speakers)")
+    parser.add_argument("--voice", default=None, help="speaker name (default: first in checkpoint)")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--speed", type=float, default=1)
     parser.add_argument("--pitch-shift", type=float, default=0, help="Added to log F0 (0.058 is about one semitone)")
@@ -190,15 +190,22 @@ def main():
     elif FRONTEND_VARIABLE not in os.environ:
         match_frontend(args.checkpoint)
     model = load_model(args.checkpoint, args.device, check_frontend=not args.allow_frontend_mismatch)
+    args.voice = args.voice or model.config.speakers[0]
     text = args.text if args.text is not None else args.text_file.read_text(encoding="utf-8")
     try:
         raw, spoken = speak_text(model, text, args.voice, args.speed, args.pitch_shift, pitch_range=args.pitch_range, peak=None)
+    except UncoveredText as error:
+        parser.exit(2, UNCOVERED.format(spans="、".join(error.spans)) + "\n")
     except NothingToPronounce:
-        parser.exit(1, f"{ENGLISH_ONLY}. Nothing in the text could be read, so no file was written.\n")
+        parser.exit(1, f"{CHINESE_ONLY}\n")
     wave = limit_peak(raw)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     # Float samples, never above PEAK: a later conversion to 16-bit does not clip.
     sf.write(args.output, wave.numpy(), model.config.sample_rate, subtype="FLOAT")
+    skipped = tuple(dict.fromkeys(char for phones in spoken for char in phones.skipped))
+    if skipped:
+        import sys
+        print(f"提示：以下字符没有对应读音，已跳过：{' '.join(skipped)}", file=sys.stderr)
     for phones in spoken:
         print(" ".join(phones.symbols))
     loudest = float(raw.abs().max())

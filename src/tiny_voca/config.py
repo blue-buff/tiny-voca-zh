@@ -20,11 +20,10 @@ class Config:
     f0_min: float = 50.0
     f0_max: float = 600.0
     speakers: tuple[str, ...] = ("F2", "M2")
-    # Phoneme tokens from tiny_voca.text.SYMBOLS (front-end version 3).
-    vocab_size: int = 76
-    # Parallel feature levels: 3 for English stress, 6 for Chinese tones
-    # (0 none, 1-4 tones, 5 neutral).
-    stress_levels: int = 3
+    # Phoneme tokens from tiny_voca.zh_text.SYMBOLS (POLYGLOT zh front end).
+    vocab_size: int = 45
+    # Tone feature levels: 0 neutral + tones 1..4 (+1 spare).
+    stress_levels: int = 6
     # Text encoder and frame-level transformer.
     channels: int = 192
     heads: int = 4

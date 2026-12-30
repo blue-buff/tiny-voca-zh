@@ -9,7 +9,15 @@ No network access: use the HF CLI separately to obtain a pinned dataset snapshot
 """
 
 import argparse
-import fcntl
+try:
+    import fcntl
+except ImportError:  # Windows
+    import msvcrt
+    class fcntl:
+        LOCK_EX, LOCK_NB = 2, 4
+        @staticmethod
+        def flock(fh, flags):
+            msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
 import hashlib
 import io
 import json

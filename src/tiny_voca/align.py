@@ -35,7 +35,7 @@ import numpy as np
 
 from .text import PHONE_SET, PUNCTUATION, SP, UNK, VOICELESS, VOWEL_SET
 
-ALIGNER_MODEL = "facebook/wav2vec2-lv-60-espeak-cv-ft"
+ALIGNER_MODEL = "lyonlu13/wav2vec2-large-zh-singing-phoneme-ctc"
 ALIGNER_RATE = 16000
 ALIGNER_STRIDE = 320          # samples at 16 kHz: 20 ms
 ALIGNER_CENTER = 200          # a frame's centre: 12.5 ms after its start
@@ -43,7 +43,7 @@ ALIGNMENT_VERSION = 2
 PAUSING = (",", ".", "?", "!", ";", ":", "—", "…")
 # Every inventory phone is a label of the recogniser (checked when it loads);
 # only the unknown-phone token needs a stand-in.
-ALIGNER_LABEL_FALLBACK = {UNK: "<unk>"}
+ALIGNER_LABEL_FALLBACK = {}
 
 
 @dataclass(frozen=True)

@@ -21,13 +21,13 @@
   },
   {
     "path": "README.md",
-    "sha256": "10265717565d9cf957b4b82e56b04906050485a6207b4313e278734eef54e277",
-    "size": 5726
+    "sha256": "eaf94c991fe4425a7255371f4157f743a4fa434c891532f6dabcd4c789ecc9c2",
+    "size": 6976
   },
   {
     "path": "config.json",
-    "sha256": "2c758bb52c4187f5a8d942111dc843ef9db764cf75611fc9c1f28598f0f88970",
-    "size": 701
+    "sha256": "bdca3f4bbdada13e3ff683401b70f2652fd76155bc267581722f75db3e09425a",
+    "size": 700
   },
   {
     "path": "docs/PUBLISHING.md",
@@ -36,12 +36,12 @@
   },
   {
     "path": "eval/cer_result.json",
-    "sha256": "072d3cd43c40abc4ec2ee6e0b8818b3f67729811791d2a84152d1610be2d7545",
-    "size": 4276
+    "sha256": "54474167571b81103c19d11f19296850138e5e7539e5b3270ab32da1fd8af217",
+    "size": 4275
   },
   {
     "path": "pyproject.toml",
-    "sha256": "175a2c3ef3c8859aa1b35d27cde4812a6caf6cf3f9076fcf4d9462f3c98b4af3",
+    "sha256": "96cf1d22bfa0057e8c9cfb9fa6c0a275d81ccc1019e60ca419a9db84f254b1b2",
     "size": 616
   },
   {
@@ -51,23 +51,58 @@
   },
   {
     "path": "samples/sample_F.wav",
-    "sha256": "8efaa3426aa32e9ef67ff8897f89b87de42cc29415db75d7115814706eacc0b5",
-    "size": 436304
+    "sha256": "73877678c48f561b2e9f0d5b5d77f9ca3531995ac8deca58f269fafa104a66df",
+    "size": 310352
   },
   {
     "path": "samples/sample_M.wav",
-    "sha256": "a6e83d626c2a25749e303bfef962bb8e693b22a0bee2bdef093557ff89832f4d",
-    "size": 429136
+    "sha256": "c0aca4153fd12e286ba0b2fb2b55f4b3394bbee3c921e17d6ca6b65d464d4d79",
+    "size": 284752
   },
   {
     "path": "src/tiny_voca/__init__.py",
-    "sha256": "c6156cb547edf52116bf0facc39b91d4f529f5c0f0fc34446c93bbeb69bf93e9",
-    "size": 316
+    "sha256": "1488f2843cce186453f4e61c2d8a1ef22306a95a203344a0edcedf0671b27d47",
+    "size": 402
+  },
+  {
+    "path": "src/tiny_voca/__pycache__/__init__.cpython-312.pyc",
+    "sha256": "8c605a01471aba67b169b32c920d4c1cba96a42d9c9951e4db52c9abb989bfa0",
+    "size": 604
+  },
+  {
+    "path": "src/tiny_voca/__pycache__/config.cpython-312.pyc",
+    "sha256": "cb0b1ca61cefacfb7f5a0b49827f600c5454b85f86079c7ef16e7f6db1d616b3",
+    "size": 6798
+  },
+  {
+    "path": "src/tiny_voca/__pycache__/infer.cpython-312.pyc",
+    "sha256": "aa705a2c8807b88f190cfe6dad0417cfed9b9934416101ca326c788e3e75e820",
+    "size": 16113
+  },
+  {
+    "path": "src/tiny_voca/__pycache__/model.cpython-312.pyc",
+    "sha256": "d0059f36971f773c7517cdd80b7d19b3273d5e73c9f5d68869b8a3e731bafe03",
+    "size": 37322
+  },
+  {
+    "path": "src/tiny_voca/__pycache__/text.cpython-312.pyc",
+    "sha256": "d009b78fbe57642ce2a7497c9c8148f3744c9d06d249fb92e48d368c90cda650",
+    "size": 1593
+  },
+  {
+    "path": "src/tiny_voca/__pycache__/zh_text.cpython-312.pyc",
+    "sha256": "8947cc4647b711be55732bcfcb6b11fbf02d22cffd1ee6264b8131f5e6132c5b",
+    "size": 22849
+  },
+  {
+    "path": "src/tiny_voca/__pycache__/zh_tn.cpython-312.pyc",
+    "sha256": "e08c7e30b13546326c653c3515150a63b07f3e383ec1dcb72787a55d74e42668",
+    "size": 33011
   },
   {
     "path": "src/tiny_voca/align.py",
-    "sha256": "288ba8c4b1987f8280694f54a04e8547264e0b4ea9500bb17a82b0a1e90cf88d",
-    "size": 14683
+    "sha256": "464a33cce8a8cd405d547020d0ba4d8b46e8ab9d790d64e0869edb50ac623b22",
+    "size": 14681
   },
   {
     "path": "src/tiny_voca/annotate.py",
@@ -76,8 +111,8 @@
   },
   {
     "path": "src/tiny_voca/config.py",
-    "sha256": "44d2548a76ec9c12e79c5314c850ac309c4cfc0f6d807914b37ae9824e143f4f",
-    "size": 4367
+    "sha256": "d8c79e531a6b673d5b6f79492b9bd85a10615ebc896d69cecb6f40b53442e2d4",
+    "size": 4323
   },
   {
     "path": "src/tiny_voca/data.py",
@@ -91,13 +126,13 @@
   },
   {
     "path": "src/tiny_voca/export.py",
-    "sha256": "4851dfdab8c12e060ba6ccf06d74e337723d113dfddcc131a14d7714c8e656b4",
-    "size": 13620
+    "sha256": "6b269f477833e86c365c9b531fa7d75c8914d9b5e5f837dee86d394126d90d82",
+    "size": 13617
   },
   {
     "path": "src/tiny_voca/infer.py",
-    "sha256": "e85d90e081b1562b7e4885f0bbc03b0d65eaadf74f42f07ba0f62c0925bce6a5",
-    "size": 10274
+    "sha256": "a8e6442030e55b8b6b35f90626e6e0a337b34eb4037dce5b8af6feec26719a9f",
+    "size": 10752
   },
   {
     "path": "src/tiny_voca/inspect.py",
@@ -116,13 +151,13 @@
   },
   {
     "path": "src/tiny_voca/model.py",
-    "sha256": "3626f2b506f37925496601a7f0f9a13f395a780c45a76d2db1c5870c00811582",
-    "size": 21304
+    "sha256": "f2048e4c4a176edf69c7a5a16021b422caa2fdb76bb07ea48a99b03e26e74f03",
+    "size": 21190
   },
   {
     "path": "src/tiny_voca/prepare.py",
-    "sha256": "d91a29d0d3290908474b9f95be3f020adcff8fac73309e13b3fc815d088dc72a",
-    "size": 10064
+    "sha256": "9faa76968fef9794519466e477a09dd44f5258a0dc1ced975bc9dc82eb4cad5b",
+    "size": 10283
   },
   {
     "path": "src/tiny_voca/refine.py",
@@ -131,32 +166,32 @@
   },
   {
     "path": "src/tiny_voca/text.py",
-    "sha256": "6c8a69ca695313c2f03338a116ec3024de58db0ec025a4a12fe930c8f3af311f",
-    "size": 13430
+    "sha256": "984bf5ebeafe8fd16b583c6033e3655f5bae3fcfabf82ef2d003f47c1d3613fb",
+    "size": 901
   },
   {
     "path": "src/tiny_voca/train.py",
-    "sha256": "55807909e2f90c575a7d1a46de194fe2397f5bc4bbe44e27fc5611eced64f5a9",
-    "size": 29665
-  },
-  {
-    "path": "src/tiny_voca/zh_annotate.py",
-    "sha256": "0489c80add46f89f9e7af666c72d60701cc5eb6bc88d6d4fb4544355fd386bec",
-    "size": 17728
+    "sha256": "6d09d5e3b0623ba86e6a717c79992391deddb730909bf83c90e66513ea938738",
+    "size": 30267
   },
   {
     "path": "src/tiny_voca/zh_text.py",
-    "sha256": "c383491c35a86eb3c9728c39242c4ef3c66087daec0b61fd1e598130eb37133c",
-    "size": 8665
+    "sha256": "69c82db04d54db5bb9c256e2328b938eb1c6699c4aa931851e35d89a0ee3e664",
+    "size": 16209
+  },
+  {
+    "path": "src/tiny_voca/zh_tn.py",
+    "sha256": "388e26e91085909f516f3c0afcc1117c38fe970bcb499892d8c4d23601ab8a76",
+    "size": 22763
   },
   {
     "path": "tiny-voca-zh.pt",
-    "sha256": "862293aaf5e97fdc8ed01d9d774603dc21e03d3642f188f651e20a92fbeef722",
-    "size": 18242053
+    "sha256": "70ac5987be07585b37df65cc1c126fde52fba96e72b2f2a8d8e12aed2183409e",
+    "size": 18192261
   },
   {
     "path": "zh_config.json",
-    "sha256": "674f200d67fa59c096fa67daaa127641b24bb403f11af458fe3379e5715be944",
-    "size": 64
+    "sha256": "43e287ccb5d70a92cc59662c7db24c8fe69196185850aa13f215a58f3ae6ba98",
+    "size": 62
   }
 ]

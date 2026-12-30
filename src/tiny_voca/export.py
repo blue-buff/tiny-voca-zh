@@ -1,6 +1,6 @@
 """ONNX export of free-running synthesis.
 
-    python -m tiny_voca.export --checkpoint tiny-voca-zh.pt --output tiny-voca.onnx
+    python -m tiny_voca.export --checkpoint inference.pt --output tiny-voca.onnx
 
 The exported graph speaks one utterance: phoneme ids and stress in, waveform
 out. Text is turned into ids outside the graph (``tiny_voca.text.phonemize``).

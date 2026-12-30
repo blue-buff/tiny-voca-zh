@@ -1,7 +1,9 @@
-"""tiny-voca-zh: a small two-voice Chinese TTS trained from scratch.
+"""qora-voca-zh: a small three-voice Mandarin TTS trained from scratch.
 
-The speech model loads no pretrained weights. A pretrained phoneme recogniser
-is used only by the annotation step, and an ASR model only by evaluation.
+Fork of tiny-voca (Apache-2.0, Muhammed Nazeem) with a Chinese front end.
+The speech model loads no pretrained weights. A pretrained Mandarin phoneme
+recogniser is used only by the annotation step, and an ASR model only by
+evaluation.
 """
 
 from .config import Config

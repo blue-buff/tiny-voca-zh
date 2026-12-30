@@ -24,7 +24,7 @@ model-index:
       name: Held-out set (64 sentences, 2 x 32)
     metrics:
     - type: cer
-      value: 2.16
+      value: 1.94
       name: Character Error Rate (student, voices F+M)
     - type: cer
       value: 1.4
@@ -43,12 +43,19 @@ and `M` (male), and reads Chinese text through a dedicated front end.
 > Community language model of the tiny-voca family. This is **not** an official
 > tiny-voca release.
 
+> **v2 (2026-12).** Retrained with the full 104k-step tiny-voca recipe (adversarial
+> losses included) on a re-annotated corpus with CTC alignment and per-speaker
+> pitch tracks. Held-out CER improves from 2.16% to 1.94% and the spectrum envelope
+> is measurably closer to the teacher (validation mel L1 0.571 → 0.496). The front
+> end is now a compact 45-symbol inventory. v1 weights remain available in the
+> git history.
+
 | | |
 |---|---|
-| Parameters | 4,545,355 |
+| Parameters | 4,531,915 |
 | Voices | `F` (female), `M` (male) |
 | Output | 24 kHz mono |
-| Input | Chinese text, via the bundled front end (115-symbol inventory) |
+| Input | Chinese text, via the bundled front end (45-symbol inventory) |
 | Pretrained weights in the model | None (trained from scratch) |
 | Teacher (data synthesis only) | `Qwen3-TTS-12Hz-1.7B`, Apache-2.0 |
 | License | Apache-2.0 |
@@ -62,12 +69,13 @@ and `M` (male), and reads Chinese text through a dedicated front end.
 
 ## Training
 
-- **Data:** 22,298 designed Chinese sentences, rendered by the teacher into
-  24,360 clips (~23.6 h, 24 kHz mono), then force-aligned and duration-calibrated.
-- **Front end:** 115-symbol inventory built on cn2an + jieba + pypinyin, with
-  tone/stress features and rule-based polyphone handling (`zh_text.py`, `zh_annotate.py`).
-- **Recipe:** 120,000 steps in total (104k base training + 16k fine-tune on a
-  focus subset), following the tiny-voca training recipe (`train.py`).
+- **Data:** 21,390 teacher-rendered clips (24 kHz mono, two voices F/M), annotated
+  with CTC token alignment and per-speaker F0 tracks, then quality-gated.
+- **Front end:** 45-symbol inventory built on cn2an + jieba + pypinyin, with
+  tone/stress features and rule-based polyphone handling (`zh_text.py`, `zh_tn.py`).
+- **Recipe:** 104,000 steps following the tiny-voca training recipe (`train.py`),
+  including waveform discriminators (GAN) from step 8,000 and recorded-prosody
+  teacher forcing that ramps off during the first 10,000 steps.
 - **Evaluation:** fixed 64-sentence held-out set (2 × 32 sentences), scored with
   Paraformer ASR character error rate. Per-sentence results: `eval/cer_result.json`.
 
@@ -75,8 +83,8 @@ and `M` (male), and reads Chinese text through a dedicated front end.
 
 | File | Size | Contents |
 |---|---:|---|
-| `tiny-voca-zh.pt` | 18.2 MB | PyTorch weights, float32 (SHA256 `862293aaf5e97fdc8ed01d9d774603dc21e03d3642f188f651e20a92fbeef722`) |
-| `config.json` | | Model settings (24 kHz, 115 symbols, voices `F`/`M`) |
+| `tiny-voca-zh.pt` | 18.2 MB | PyTorch weights, float32 (SHA256 `70ac5987be07585b37df65cc1c126fde52fba96e72b2f2a8d8e12aed2183409e`) |
+| `config.json` | | Model settings (24 kHz, 45 symbols, voices `F`/`M`) |
 | `zh_config.json` | | Front-end annotation settings |
 | `src/tiny_voca/` | | Full training / inference / export code |
 | `samples/` | | One fixed sample per voice |
@@ -86,7 +94,7 @@ and `M` (male), and reads Chinese text through a dedicated front end.
 
 ## Samples
 
-One fixed sample per voice:
+One fixed sample per voice, synthesized with the v2 weights:
 
 - Voice `F`: [sample_F.wav](samples/sample_F.wav)
 - Voice `M`: [sample_M.wav](samples/sample_M.wav)
@@ -144,8 +152,8 @@ both voices), measured with Paraformer ASR and character error rate:
 
 | Model | CER |
 |---|---:|
-| Student (`F`+`M`) | 2.16% |
-| Student voice `F` | 2.52% |
+| Student (`F`+`M`) | 1.94% |
+| Student voice `F` | 2.07% |
 | Student voice `M` | 1.80% |
 | Teacher | 1.40% |
 
@@ -153,8 +161,14 @@ The detailed per-sentence JSON is in `eval/cer_result.json`.
 
 ## Known limitations
 
-- The female voice can still render some “写下一行字”-style sentences slightly
-  ambiguously (`xing` may lean toward `heng`/`hang`).
+- The source-filter synthesizer gives the voice a characteristic thin, slightly
+  metallic/buzzy timbre that long training reduces but does not remove; this is
+  a property of the architecture (no neural vocoder), shared by other tiny-voca
+  ports.
+- The male voice is rougher than the female one (low-pitch F0 tracking and denser
+  harmonic stacking make the buzz more audible).
+- Latin letters and English words are read letter by letter by the rule-based
+  front end; only Mandarin Chinese is supported.
 - The front-end avoids several dictionary-context weaknesses in training data,
   but some rare polyphone contexts remain imperfect.
 - The model is a two-voice read-aloud TTS. It does not support emotion/style

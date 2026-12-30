@@ -9,7 +9,7 @@
     "F",
     "M"
   ],
-  "vocab_size": 115,
+  "vocab_size": 45,
   "stress_levels": 6,
   "channels": 192,
   "heads": 4,

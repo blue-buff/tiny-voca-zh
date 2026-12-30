@@ -373,6 +373,14 @@ def main():
             raise ValueError("checkpoint was trained with a different front end or annotation run "
                              "(branch with --init-from and --new-data to fine-tune on new annotations)")
         if state["config"] != c.to_dict():
+            # Branched runs may extend the speaker inventory: load_compatible grows
+            # the embedding table, keeping every previously learned voice intact.
+            old_config, new_config = state["config"], c.to_dict()
+            if what == "branched":
+                diff = {k for k in set(old_config) | set(new_config) if old_config.get(k) != new_config.get(k)}
+                old_speakers, new_speakers = old_config.get("speakers") or [], c.speakers
+                if diff == {"speakers"} and list(new_speakers[:len(old_speakers)]) == list(old_speakers):
+                    return
             raise ValueError("checkpoint was trained with a different model configuration")
     if args.resume:
         state = torch.load(args.resume, map_location=args.device, weights_only=True)

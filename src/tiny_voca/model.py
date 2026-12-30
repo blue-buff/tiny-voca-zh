@@ -239,10 +239,7 @@ class SourceFilter(nn.Module):
 
 
 class TinyVoca(nn.Module):
-    def __init__(self, config=None):
-        if config is None:
-            from .text import SYMBOLS
-            config = Config(vocab_size=len(SYMBOLS))
+    def __init__(self, config=Config()):
         super().__init__()
         self.config = c = config
         self.tokens = nn.Embedding(c.vocab_size, c.channels, padding_idx=0)
