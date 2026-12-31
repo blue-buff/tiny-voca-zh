@@ -46,6 +46,7 @@ and `M` (male), and reads Chinese text through a dedicated front end.
 ## Listen（试听）
 
 Voice `F` (female), v2 weights: [sample_F.wav](samples/sample_F.wav)
+("妈、麻、马、骂，四个字听起来完全不同。" — the four Mandarin tones)
 
 > **v2 (2026-12).** Retrained with the full 104k-step tiny-voca recipe (adversarial
 > losses included) on a re-annotated corpus with CTC alignment and per-speaker

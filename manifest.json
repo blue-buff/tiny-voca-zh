@@ -21,8 +21,8 @@
   },
   {
     "path": "README.md",
-    "sha256": "5aee645f4cc13fd195c4e8548c588a777d56605f328fee67594e9e198a5de411",
-    "size": 7069
+    "sha256": "f75709854e8e4786599c424a32d1cf6263f3a8e25aec08363e54319d2abe3d34",
+    "size": 7159
   },
   {
     "path": "config.json",
@@ -51,8 +51,8 @@
   },
   {
     "path": "samples/sample_F.wav",
-    "sha256": "73877678c48f561b2e9f0d5b5d77f9ca3531995ac8deca58f269fafa104a66df",
-    "size": 310352
+    "sha256": "ed5563618049a97016664c33b00764fa257f9139bef7f560e87bcc980700248d",
+    "size": 437328
   },
   {
     "path": "samples/sample_M.wav",
