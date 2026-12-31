@@ -43,6 +43,10 @@ and `M` (male), and reads Chinese text through a dedicated front end.
 > Community language model of the tiny-voca family. This is **not** an official
 > tiny-voca release.
 
+## Listen（试听）
+
+Voice `F` (female), v2 weights: [sample_F.wav](samples/sample_F.wav)
+
 > **v2 (2026-12).** Retrained with the full 104k-step tiny-voca recipe (adversarial
 > losses included) on a re-annotated corpus with CTC alignment and per-speaker
 > pitch tracks. Held-out CER improves from 2.16% to 1.94% and the spectrum envelope
